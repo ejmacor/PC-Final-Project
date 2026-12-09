@@ -10,35 +10,6 @@
 <p><b>Final recommendation:</b> Identify which energy and geopolitical characteristics appear favorable for keeping household energy prices affordable and stable, based on historical data.</p>
 <p><b>Timeline we are studying:</b> pre-crisis, the COVID shock, the war in Europe, and the fallout.</p></section>
   
-<section id="framework" class="mb-5"><h2>Framework</h2><ol class="list-group">
-<li class="list-group-item d-flex justify-content-between align-items-center"><div><b>Where does Europe's energy come from, and how has this changed?</b><br>Foreign energy dependence, exposure to Russian natural gas and supplier diversification, 2015 to 2025.</div><span class="badge badge-primary badge-pill">1</span></li>
-<li class="list-group-item d-flex justify-content-between align-items-center"><div><b>How does Europe produce electricity, and how has its energy infrastructure evolved?</b><br>Changes in nuclear, renewable and fossil electricity generation before, during and after the energy crisis.</div><span class="badge badge-primary badge-pill">2</span></li>
-<li class="list-group-item d-flex justify-content-between align-items-center"><div><b>How resilient were different European energy systems during the crisis?</b><br>Pre-crisis infrastructure and geopolitics compared with later price shocks, volatility and recovery.</div><span class="badge badge-primary badge-pill">3</span></li>
-<li class="list-group-item d-flex justify-content-between align-items-center"><div><b>How were European households affected over time?</b><br>Affordability, household expenditure, purchasing power, energy consumption and energy poverty.</div><span class="badge badge-primary badge-pill">4</span></li>
-<li class="list-group-item d-flex justify-content-between align-items-center"><div><b>What can Europe learn from the energy crisis?</b><br>Which characteristics were linked to smaller price shocks and better household outcomes, and a recommendation.</div><span class="badge badge-primary badge-pill">5</span></li>
-</ol></section>
-  
-<section id="data" class="mb-5"><h2>Data sources</h2><p>All data comes from Eurostat, the official statistics office of the European Union. We download it with the Eurostat Statistics API (JSON), for 2015 to 2025 at the country level.</p><div class="table-responsive"><table class="table table-striped table-bordered"><thead class="thead-dark"><tr><th scope="col">Dataset</th><th scope="col">What it measures</th><th scope="col">Eurostat table</th></tr></thead><tbody>
-<tr><td>Energy Import Dependency</td><td>Percentage of energy needs met through net imports</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_id/default/table">nrg_ind_id</a></td></tr>
-<tr><td>Natural Gas Import Dependency by Country of Origin</td><td>Share of national gas supply from specific countries, including Russia and Norway</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_idogas/default/table">nrg_ind_idogas</a></td></tr>
-<tr><td>Natural Gas Imports by Trading Partner</td><td>Annual gas imports by partner country</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_ti_gas/default/table">nrg_ti_gas</a></td></tr>
-<tr><td>Renewable Energy Consumption</td><td>Share of gross final energy consumption from renewables</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table">nrg_ind_ren</a></td></tr>
-<tr><td>Household Electricity Prices</td><td>Semiannual household electricity prices by consumption band</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table">nrg_pc_204</a></td></tr>
-<tr><td>Household Natural Gas Prices</td><td>Semiannual household gas prices by consumption band</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table">nrg_pc_202</a></td></tr>
-<tr><td>Electricity Price Components</td><td>Supply cost, network charges, taxes and levies</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204_c/default/table">nrg_pc_204_c</a></td></tr>
-<tr><td>Natural Gas Price Components</td><td>Supply cost, network charges, taxes and levies</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202_c/default/table">nrg_pc_202_c</a></td></tr>
-<tr><td>Household Consumption Expenditure</td><td>Household spending by category, including energy</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table">nama_10_co3_p3</a></td></tr>
-<tr><td>Energy and Consumer Price Inflation</td><td>Annual changes in consumer prices</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind/default/table">prc_hicp_aind</a></td></tr>
-<tr><td>Median Disposable Income</td><td>Median equivalised disposable income</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table">ilc_di03</a></td></tr>
-<tr><td>Household Energy Poverty</td><td>Share of people unable to keep their home adequately warm</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_mdes01/default/table">ilc_mdes01</a></td></tr>
-<tr><td>Energy Poverty by Income Status</td><td>Same measure split by poverty status</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/sdg_07_60/default/table">sdg_07_60</a></td></tr>
-<tr><td>Utility Bill Arrears</td><td>Share of people unable to pay utility bills on time</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_mdes07/default/table">ilc_mdes07</a></td></tr>
-<tr><td>Household Energy Consumption by Purpose</td><td>Heating, water heating, cooking, cooling, appliances</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_d_hhq/default/table">nrg_d_hhq</a></td></tr>
-<tr><td>Household Energy Consumption per Capita</td><td>Final residential energy use per person</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/sdg_07_20/default/table">sdg_07_20</a></td></tr>
-<tr><td>Heating and Cooling Degree Days</td><td>Climate-based need for heating and cooling</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_chdd_a/default/table">nrg_chdd_a</a></td></tr>
-<tr><td>Population</td><td>Annual population by country</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table">demo_pjan</a></td></tr>
-</tbody></table></div></section>
-  
 <section id="visualizations"><h2>Visualizations</h2><p>In progress. The charts and their insights will be added here.</p><div class="row">
 <div class="col-sm-6 col-md-4 mb-4"><div class="card "><div class="card-header">Visualization 1</div><div class="card-body ">Coming soon. This section will hold the chart and at least 3 insights.</div></div></div>
 <div class="col-sm-6 col-md-4 mb-4"><div class="card "><div class="card-header">Visualization 2</div><div class="card-body ">Coming soon. This section will hold the chart and at least 3 insights.</div></div></div>

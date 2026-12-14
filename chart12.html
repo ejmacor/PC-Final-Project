@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notebook chart 12</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>html,body{margin:0;height:100%;}body{display:flex;flex-direction:column;}#heading{flex:none;margin:10px 8px 4px;text-align:center;color:#333;font:600 clamp(16px,3.4vw,21px)/1.3 system-ui,sans-serif;}#chart{width:100%;flex:1;min-height:0;}#error{padding:12px;font:16px system-ui,sans-serif;}</style></head>
+<body><h1 id="heading"></h1><div id="chart"></div><script>
+const chart = {"data":[{"hovertemplate":"Category=Electricity\u003cbr>Year=%{x}\u003cbr>Annual Inflation=%{y}\u003cextra>\u003c/extra>","legendgroup":"Electricity","line":{"color":"#0072C3","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"Electricity","orientation":"v","showlegend":true,"type":"scatter","x":{"bdata":"3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw==","dtype":"i2"},"xaxis":"x","y":{"bdata":"5gHJOlce4D/8bYpRw9/mv3+bYtTwt+k//G2KUcPfDkByHMdxHMcJQNiCLdiCLfi/ss6VByTrIkCLUcPfpphAQHIcx3Ecx+E/rXPlAck6A8ANf5ti1PATQA==","dtype":"f8"},"yaxis":"y"},{"hovertemplate":"Category=General\u003cbr>Year=%{x}\u003cbr>Annual Inflation=%{y}\u003cextra>\u003c/extra>","legendgroup":"General","line":{"color":"#012749","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"General","orientation":"v","showlegend":true,"type":"scatter","x":{"bdata":"3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw==","dtype":"i2"},"xaxis":"x","y":{"bdata":"EhERERERsb97Ce0ltJfAPxk1/G2KUfs/ZmZmZmZm/j+CLdiCLdj6P4FknSsPSOY/q6qqqqqqBkBZ58oDknUlQHIcx3EcxxtAERERERERBUDXufKAZJ0HQA==","dtype":"f8"},"yaxis":"y"},{"hovertemplate":"Category=Household Energy\u003cbr>Year=%{x}\u003cbr>Annual Inflation=%{y}\u003cextra>\u003c/extra>","legendgroup":"Household Energy","line":{"color":"#007D79","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"Household Energy","orientation":"v","showlegend":true,"type":"scatter","x":{"bdata":"3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw==","dtype":"i2"},"xaxis":"x","y":{"bdata":"mpmZmZmZDcAPSNa58oAMwP42xajhbwNAByTrXHlAFEChvYT2EtoDQJ/0SZ/0SRHADLZgC7ZgI0ApRg1/m+JEQFYekKxz5fE/QnsJ7SW0A8ApRg1/m2IEQA==","dtype":"f8"},"yaxis":"y"},{"hovertemplate":"Category=Natural Gas\u003cbr>Year=%{x}\u003cbr>Annual Inflation=%{y}\u003cextra>\u003c/extra>","legendgroup":"Natural Gas","line":{"color":"#6929C4","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"Natural Gas","orientation":"v","showlegend":true,"type":"scatter","x":{"bdata":"3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw==","dtype":"i2"},"xaxis":"x","y":{"bdata":"WqmVWqmVFMDVSq3USq0dwC/0Qi/0Qv8/hl7ohV7oEEALvdALvdD/P6EXeqEXehXAB37gB35gK0C5kRu5kZtNQLZSK7VSK8W//MAP/MAPDsAQ/MAP/MAJQA==","dtype":"f8"},"yaxis":"y"}],"layout":{"font":{"size":14},"legend":{"orientation":"h","title":{"text":""},"tracegroupgap":0,"y":-0.25},"shapes":[{"line":{"color":"lightgray","dash":"dash"},"type":"line","x0":2022,"x1":2022,"xref":"x","y0":0,"y1":1,"yref":"y domain"}],"template":{"data":{"pie":[{"automargin":true,"type":"pie"}],"scatter":[{"line":{"width":3},"marker":{"size":9},"type":"scatter"}],"scatter3d":[{"line":{"width":3},"marker":{"size":9},"type":"scatter3d"}],"scattergeo":[{"line":{"width":3},"marker":{"size":9},"type":"scattergeo"}],"scattergl":[{"line":{"width":3},"marker":{"size":9},"type":"scattergl"}],"scatterpolar":[{"line":{"width":3},"marker":{"size":9},"type":"scatterpolar"}],"scatterpolargl":[{"line":{"width":3},"marker":{"size":9},"type":"scatterpolargl"}],"scatterternary":[{"line":{"width":3},"marker":{"size":9},"type":"scatterternary"}],"table":[{"cells":{"height":30},"header":{"height":36},"type":"table"}]},"layout":{"font":{"size":18},"xaxis":{"title":{"standoff":15}},"yaxis":{"title":{"standoff":15}}}},"title":{"text":"Energy Inflation and General Inflation","automargin":true},"xaxis":{"anchor":"y","domain":[0,1],"title":{"text":"Year"}},"yaxis":{"anchor":"x","domain":[0,1],"ticksuffix":"%","title":{"text":"Annual Inflation"}}}};
+const root = document.getElementById('chart');
+document.getElementById('heading').textContent = chart.layout.title?.text || '';
+delete chart.layout.title;
+if (innerWidth < 580) {
+  chart.layout.font = {...chart.layout.font, size:11};
+  chart.layout.margin = {...chart.layout.margin, l:52, r:20, t:36, b:55};
+  if (chart.layout.geo && chart.layout.geo2) {
+    chart.layout.margin = {l:8, r:20, t:16, b:10};
+    chart.layout.geo.domain = {x:[0,.80], y:[.51,.95]};
+    chart.layout.geo2.domain = {x:[0,.80], y:[.01,.45]};
+    (chart.layout.annotations || []).forEach((a,i)=>Object.assign(a,{x:.40,y:i===0?.97:.47,text:a.text.split('=').pop()}));
+    if (chart.layout.coloraxis?.colorbar) Object.assign(chart.layout.coloraxis.colorbar, {x:.84, len:.75, thickness:10, tickfont:{size:9}});
+  }
+  if (chart.layout.xaxis3) {
+    for (const axis of ['xaxis','xaxis2','xaxis3']) chart.layout[axis].title = {text:''};
+    chart.layout.annotations.push({text:'Import share',xref:'paper',yref:'paper',x:.5,y:-.10,showarrow:false});
+  }
+}
+function error() { root.innerHTML = '<p id="error">The chart could not load. Check your internet connection and refresh.</p>'; }
+if (typeof Plotly === 'undefined') { error(); } else {
+  Plotly.newPlot(root, chart.data, chart.layout, {responsive:true, displayModeBar:false, displaylogo:false, topojsonURL:'https://cdn.plot.ly/'}).then(function () {
+    if (chart.frames && chart.frames.length) return Plotly.addFrames(root, chart.frames);
+  }).catch(error);
+}
+</script></body></html>

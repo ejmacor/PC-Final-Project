@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notebook chart 15</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>html,body{margin:0;height:100%;}body{display:flex;flex-direction:column;}#heading{flex:none;margin:10px 8px 4px;text-align:center;color:#333;font:600 clamp(16px,3.4vw,21px)/1.3 system-ui,sans-serif;}#chart{width:100%;flex:1;min-height:0;}#error{padding:12px;font:16px system-ui,sans-serif;}</style></head>
+<body><h1 id="heading"></h1><div id="chart"></div><script>
+const chart = {"data":[{"alignmentgroup":"True","hovertemplate":"Income Group=Above Poverty Threshold\u003cbr>Year=%{x}\u003cbr>Unable to Keep Home Warm=%{y}\u003cextra>\u003c/extra>","legendgroup":"Above Poverty Threshold","marker":{"color":"#009D9A","pattern":{"shape":""}},"name":"Above Poverty Threshold","offsetgroup":"Above Poverty Threshold","orientation":"v","showlegend":true,"textposition":"auto","type":"bar","x":{"bdata":"3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw==","dtype":"i2"},"xaxis":"x","y":{"bdata":"sQVbsAVbIUDsXHlAss4fQOfKA5J1rhxAnisPSNa5GkBMaC+hvYQYQCBZ58oDkhdA5gHJOlceFkCbYtTwtykaQOmTPumTPh1AYQu2YAu2GEC68oBknSsXQA==","dtype":"f8"},"yaxis":"y"},{"alignmentgroup":"True","hovertemplate":"Income Group=Below Poverty Threshold\u003cbr>Year=%{x}\u003cbr>Unable to Keep Home Warm=%{y}\u003cextra>\u003c/extra>","legendgroup":"Below Poverty Threshold","marker":{"color":"#9F1853","pattern":{"shape":""}},"name":"Below Poverty Threshold","offsetgroup":"Below Poverty Threshold","orientation":"v","showlegend":true,"textposition":"auto","type":"bar","x":{"bdata":"3wfgB+EH4gfjB+QH5QfmB+cH6AfpBw==","dtype":"i2"},"xaxis":"x","y":{"bdata":"X0J7Ce2lNkAzMzMzM7M0QOfKA5J1LjNAwRZswRZsMkAGW7AFWzAyQMsDknWuPDFA7SW0l9BeMEBq+NsUo4YyQIFknSsPSDRAVIwa/jbFMkC+hPYS2ssxQA==","dtype":"f8"},"yaxis":"y"}],"layout":{"barmode":"group","font":{"size":14},"legend":{"orientation":"h","title":{"text":"Income Group"},"tracegroupgap":0,"y":-0.25},"template":{"data":{"pie":[{"automargin":true,"type":"pie"}],"scatter":[{"line":{"width":3},"marker":{"size":9},"type":"scatter"}],"scatter3d":[{"line":{"width":3},"marker":{"size":9},"type":"scatter3d"}],"scattergeo":[{"line":{"width":3},"marker":{"size":9},"type":"scattergeo"}],"scattergl":[{"line":{"width":3},"marker":{"size":9},"type":"scattergl"}],"scatterpolar":[{"line":{"width":3},"marker":{"size":9},"type":"scatterpolar"}],"scatterpolargl":[{"line":{"width":3},"marker":{"size":9},"type":"scatterpolargl"}],"scatterternary":[{"line":{"width":3},"marker":{"size":9},"type":"scatterternary"}],"table":[{"cells":{"height":30},"header":{"height":36},"type":"table"}]},"layout":{"font":{"size":18},"xaxis":{"title":{"standoff":15}},"yaxis":{"title":{"standoff":15}}}},"title":{"text":"Difficulty Heating Homes by Income Group","automargin":true},"xaxis":{"anchor":"y","domain":[0,1],"title":{"text":"Year"}},"yaxis":{"anchor":"x","domain":[0,1],"ticksuffix":"%","title":{"text":"Unable to Keep Home Warm"}}}};
+const root = document.getElementById('chart');
+document.getElementById('heading').textContent = chart.layout.title?.text || '';
+delete chart.layout.title;
+if (innerWidth < 580) {
+  chart.layout.font = {...chart.layout.font, size:11};
+  chart.layout.margin = {...chart.layout.margin, l:52, r:20, t:36, b:55};
+  if (chart.layout.geo && chart.layout.geo2) {
+    chart.layout.margin = {l:8, r:20, t:16, b:10};
+    chart.layout.geo.domain = {x:[0,.80], y:[.51,.95]};
+    chart.layout.geo2.domain = {x:[0,.80], y:[.01,.45]};
+    (chart.layout.annotations || []).forEach((a,i)=>Object.assign(a,{x:.40,y:i===0?.97:.47,text:a.text.split('=').pop()}));
+    if (chart.layout.coloraxis?.colorbar) Object.assign(chart.layout.coloraxis.colorbar, {x:.84, len:.75, thickness:10, tickfont:{size:9}});
+  }
+  if (chart.layout.xaxis3) {
+    for (const axis of ['xaxis','xaxis2','xaxis3']) chart.layout[axis].title = {text:''};
+    chart.layout.annotations.push({text:'Import share',xref:'paper',yref:'paper',x:.5,y:-.10,showarrow:false});
+  }
+}
+function error() { root.innerHTML = '<p id="error">The chart could not load. Check your internet connection and refresh.</p>'; }
+if (typeof Plotly === 'undefined') { error(); } else {
+  Plotly.newPlot(root, chart.data, chart.layout, {responsive:true, displayModeBar:false, displaylogo:false, topojsonURL:'https://cdn.plot.ly/'}).then(function () {
+    if (chart.frames && chart.frames.length) return Plotly.addFrames(root, chart.frames);
+  }).catch(error);
+}
+</script></body></html>
